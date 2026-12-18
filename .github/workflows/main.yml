@@ -1,0 +1,25 @@
+name: Playwright Docker Tests
+
+on:
+  push:
+    branches:
+      - main
+
+  # Allow manual execution
+  workflow_dispatch:
+
+jobs:
+  playwright-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Build Docker image
+      - name: Build Docker image
+        run: docker build -t mathesh .
+
+      # Step 3: Run Playwright tests inside container
+      - name: Execute Playwright tests
+        run: docker run --rm mathesh
