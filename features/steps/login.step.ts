@@ -1,6 +1,8 @@
 import { createBdd, DataTable } from "playwright-bdd";
 
 import {expect} from '@playwright/test'
+import { LoginPage } from "../../pages/Login_page";
+
 
 
 const {Given , When , Then} = createBdd()
@@ -65,3 +67,34 @@ When("the user enter the following credentials",async({page},dataTable)=>{
     await page.locator("#password").fill(credentials.password)
 
 })
+
+
+Given("user is on the login page",async({page})=>{
+
+const loginPage = new LoginPage(page)
+
+await loginPage.navigate("https://www.saucedemo.com/")
+
+})
+
+When("user enter the username{string}",async({page},username)=>{
+
+const loginPage = new LoginPage(page)
+await loginPage.username(username)
+
+})
+
+When("the user enter the password{string}",async({page},password)=>{
+
+const loginPage = new LoginPage(page)
+await loginPage.password(password)
+
+})
+
+
+Then("click the login function",async({page})=>{
+
+const loginPage = new LoginPage(page)
+await loginPage.login() 
+
+});
