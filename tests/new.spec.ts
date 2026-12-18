@@ -26,7 +26,7 @@ import { test,expect } from '@playwright/test';
         await page.fill('#user-name',username);
         await page.fill('#password', password);
         await page.click('#login-button');
-        // expect(page).toHaveURL(/invent.html/);
+        expect(page).toHaveURL(/inventory.html/);
 
 
     })
